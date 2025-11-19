@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SzaboBrigittaLab7.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Image
+                Source="poza.jpg"
+                HeightRequest="250"
+                Aspect="AspectFit"
+                SemanticProperties.Description="Poza mea" />
+
+            <Label
+                Text="Salut! Sunt Brigitta 😊"
+                Style="{StaticResource Headline}"
+                HorizontalTextAlignment="Center"/>
+
+            <Label
+                Text="Aceasta este pagina mea personalizată pentru laboratorul MAUI."
+                Style="{StaticResource SubHeadline}"
+                HorizontalTextAlignment="Center"/>
+
+            <Label
+                Text="Îmi place să învăț tehnologii noi și să lucrez la proiecte moderne."
+                FontSize="18"
+                HorizontalTextAlignment="Center"/>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

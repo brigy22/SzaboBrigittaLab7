@@ -17,6 +17,11 @@
         </Editor>
 
         
+        <Picker x:Name="ShopPicker"
+                Title="Enter Shop Name"
+                ItemDisplayBinding="{Binding Name}" />
+
+        
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />

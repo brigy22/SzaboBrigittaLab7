@@ -1,4 +1,6 @@
 ﻿using SQLite;
+using System.ComponentModel;
+using SQLiteNetExtensions.Attributes;
 
 namespace SzaboBrigittaLab7.Models
 {
@@ -11,5 +13,8 @@ namespace SzaboBrigittaLab7.Models
         public string Description { get; set; } = string.Empty;
 
         public DateTime Date { get; set; }
+
+        [ForeignKey(typeof(Shop))]
+        public int ShopID { get; set; }
     }
 }

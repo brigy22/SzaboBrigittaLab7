@@ -14,6 +14,9 @@ namespace SzaboBrigittaLab7
             var slist = (ShopList)BindingContext;
             slist.Date = DateTime.UtcNow;
 
+            Shop selectedShop = (ShopPicker.SelectedItem as Shop);
+            slist.ShopID = selectedShop.ID;
+
             await App.Database.SaveShopListAsync(slist);
             await Navigation.PopAsync();
         }
@@ -36,10 +39,13 @@ namespace SzaboBrigittaLab7
             );
         }
 
-        
         protected override async void OnAppearing()
         {
             base.OnAppearing();
+
+            var items = await App.Database.GetShopsAsync();
+            ShopPicker.ItemsSource = (System.Collections.IList)items;
+            ShopPicker.ItemDisplayBinding = new Binding("ShopDetails");
 
             var shopl = (ShopList)BindingContext;
 
@@ -47,20 +53,16 @@ namespace SzaboBrigittaLab7
                 await App.Database.GetListProductsAsync(shopl.ID);
         }
 
-        
         async void OnDeleteItemButtonClicked(object sender, EventArgs e)
         {
-            
             var selectedProduct = listView.SelectedItem as Product;
             if (selectedProduct == null)
                 return;
 
             var shopl = (ShopList)BindingContext;
 
-            
             await App.Database.DeleteListProductAsync(shopl.ID, selectedProduct.ID);
 
-            
             listView.ItemsSource =
                 await App.Database.GetListProductsAsync(shopl.ID);
         }
